@@ -14,11 +14,13 @@
   "dependencies": {
     "@headlessui/react": "^2.2.7",
     "@heroicons/react": "^2.2.0",
+    "@sparticuz/chromium": "^143.0.4",
     "@supabase/supabase-js": "^2.95.3",
     "bcryptjs": "^3.0.3",
     "clsx": "^2.1.1",
     "iron-session": "^8.0.4",
     "next": "15.5.9",
+    "puppeteer-core": "^24.37.2",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "recharts": "^3.7.0",

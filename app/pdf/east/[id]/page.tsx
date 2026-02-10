@@ -1,4 +1,5 @@
 import { requireUser } from "@/lib/auth";
+import { getDiagnosisById } from "@/lib/db/diagnoses";
 import { loadCompassEastTemplate } from "@/lib/diagnostic/template";
 import { getAnswersByDiagnosisId } from "@/lib/db/answers";
 import { computeEastScores } from "@/lib/scoring/east";
@@ -14,6 +15,7 @@ export default async function PdfEastPage({
   await requireUser();
   const { id: diagnosisId } = await params;
 
+  const diagnosis = await getDiagnosisById(diagnosisId);
   const template = await loadCompassEastTemplate();
   const answers = await getAnswersByDiagnosisId(diagnosisId);
   const scores = computeEastScores({ template, answers });
@@ -35,7 +37,10 @@ export default async function PdfEastPage({
             <div className="text-sm text-neutral-600">VocêPode • Programa Bússola</div>
             <h1 className="text-2xl font-semibold mt-1">Carta de Navegação — LESTE</h1>
             <p className="text-sm text-neutral-600 mt-1">
-              Presença & Comunicação • ID {diagnosisId}
+              Presença & Comunicação •{" "}
+              {diagnosis
+                ? `Empresa: ${diagnosis.company_name} • Mentor: ${diagnosis.mentor_name} • ${diagnosis.program_cycle}`
+                : `ID ${diagnosisId}`}
             </p>
           </div>
           <div className="text-right">

@@ -1,4 +1,5 @@
 import { requireUser } from "@/lib/auth";
+import { getDiagnosisById } from "@/lib/db/diagnoses";
 import { loadCompassNorthTemplate } from "@/lib/diagnostic/template";
 import { getAnswersByDiagnosisId } from "@/lib/db/answers";
 import { computeScores } from "@/lib/scoring/engine";
@@ -15,6 +16,7 @@ export default async function PdfNorthPage({
   await requireUser();
   const { id: diagnosisId } = await params;
 
+  const diagnosis = await getDiagnosisById(diagnosisId);
   const template = await loadCompassNorthTemplate();
   const answers = await getAnswersByDiagnosisId(diagnosisId);
   const scores = computeScores({ template, answers });
@@ -40,7 +42,10 @@ export default async function PdfNorthPage({
             <div className="text-sm text-neutral-600">VocêPode • Programa Bússola</div>
             <h1 className="text-2xl font-semibold mt-1">Carta de Navegação — NORTE</h1>
             <p className="text-sm text-neutral-600 mt-1">
-              Diagnóstico executivo • ID {diagnosisId}
+              Diagnóstico executivo •{" "}
+              {diagnosis
+                ? `Empresa: ${diagnosis.company_name} • Mentor: ${diagnosis.mentor_name} • ${diagnosis.program_cycle}`
+                : `ID ${diagnosisId}`}
             </p>
           </div>
           <div className="text-right">

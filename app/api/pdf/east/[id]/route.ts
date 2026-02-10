@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { requireUser } from "@/lib/auth";
 import { getAuthEnv } from "@/lib/env";
+import { generatePdfFromUrl } from "@/lib/pdf/generatePdf";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 export async function GET(
   request: Request,
@@ -13,31 +17,20 @@ export async function GET(
   const baseUrl = env.APP_BASE_URL ?? new URL(request.url).origin;
   const targetUrl = `${baseUrl}/pdf/east/${id}`;
 
-  const { chromium } = await import("playwright");
-  const browser = await chromium.launch();
-  try {
-    const page = await browser.newPage();
-    await page.goto(targetUrl, { waitUntil: "networkidle" });
-    const pdf = await page.pdf({
-      format: "A4",
-      printBackground: true,
-      margin: { top: "12mm", right: "12mm", bottom: "12mm", left: "12mm" },
-    });
+  const cookieHeader = request.headers.get("cookie");
+  const pdf = await generatePdfFromUrl({ url: targetUrl, cookieHeader });
 
-    // Garante ArrayBuffer (evita tipagem SharedArrayBuffer)
-    const arrayBuffer = new ArrayBuffer(pdf.byteLength);
-    new Uint8Array(arrayBuffer).set(pdf);
+  // Garante ArrayBuffer (evita tipagem SharedArrayBuffer)
+  const arrayBuffer = new ArrayBuffer(pdf.byteLength);
+  new Uint8Array(arrayBuffer).set(pdf);
 
-    return new NextResponse(arrayBuffer, {
-      status: 200,
-      headers: {
-        "Content-Type": "application/pdf",
-        "Content-Disposition": `attachment; filename="carta-navegacao-leste-${id}.pdf"`,
-        "Cache-Control": "no-store",
-      },
-    });
-  } finally {
-    await browser.close();
-  }
+  return new NextResponse(arrayBuffer, {
+    status: 200,
+    headers: {
+      "Content-Type": "application/pdf",
+      "Content-Disposition": `attachment; filename="carta-navegacao-leste-${id}.pdf"`,
+      "Cache-Control": "no-store",
+    },
+  });
 }
 
