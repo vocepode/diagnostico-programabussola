@@ -94,6 +94,7 @@ export default async function PdfCompassPage({
                 fixedSize={{ width: 520, height: 340 }}
                 startAngle={90}
                 endAngle={-270}
+                axisOrder={["NORTE", "LESTE", "SUL", "OESTE"]}
               />
             </CardContent>
           </Card>

@@ -30,6 +30,7 @@ export function NorthRadar({
   fixedSize,
   startAngle,
   endAngle,
+  axisOrder,
 }: {
   data: RadarDatum[];
   heightClass?: string;
@@ -37,6 +38,7 @@ export function NorthRadar({
   fixedSize?: { width: number; height: number };
   startAngle?: number;
   endAngle?: number;
+  axisOrder?: string[];
 }) {
   // Evita renderizar o gráfico antes do layout estar pronto (reduz warning do Recharts).
   const [mounted, setMounted] = React.useState(false);
@@ -46,9 +48,17 @@ export function NorthRadar({
   const tickFormatter = (v: unknown) =>
     compactLabels ? formatLabel(String(v)) : String(v);
 
+  const orderedData = React.useMemo(() => {
+    if (!axisOrder || axisOrder.length === 0) return data;
+    const idx = new Map(axisOrder.map((k, i) => [k, i]));
+    return data
+      .slice()
+      .sort((a, b) => (idx.get(a.label) ?? 999) - (idx.get(b.label) ?? 999));
+  }, [data, axisOrder]);
+
   const chart = (
     <RadarChart
-      data={data}
+      data={orderedData}
       outerRadius="78%"
       margin={{ top: 18, right: 18, bottom: 18, left: 18 }}
       {...(typeof startAngle === "number" ? { startAngle } : {})}

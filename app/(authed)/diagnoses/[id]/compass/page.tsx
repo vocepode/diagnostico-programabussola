@@ -111,6 +111,7 @@ export default async function CompassDashboardPage({
               fixedSize={{ width: 560, height: 320 }}
               startAngle={90}
               endAngle={-270}
+              axisOrder={["NORTE", "LESTE", "SUL", "OESTE"]}
             />
             <div className="mt-2 text-xs text-neutral-500">
               Radar com os 4 cardeais. Valores vêm dos snapshots após “Finalizar” cada cardeal.
