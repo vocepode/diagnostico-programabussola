@@ -122,8 +122,14 @@ export function computeOrientation({
     (hasAnyRedFlags(aggregate.snapshots.sul?.red_flags) ||
       hasAnyRedFlags(aggregate.snapshots.oeste?.red_flags))
   ) {
-    // Contextualiza: se red flags estruturais vierem de OESTE, usa texto de vendas;
-    // se vierem de SUL, usa texto de governo.
+    // Contextualiza: prioriza o cardeal crítico quando fizer sentido (SUL vs OESTE).
+    // Fallback: usa origem das red flags quando o cardeal crítico não for SUL/OESTE.
+    if (aggregate.criticalCardinal === "OESTE") {
+      return renderTemplate(ORIENTATION_TEMPLATES.o6_sales_system_fragile, vars);
+    }
+    if (aggregate.criticalCardinal === "SUL") {
+      return renderTemplate(ORIENTATION_TEMPLATES.o6_false_control, vars);
+    }
     if (hasAnyRedFlags(aggregate.snapshots.oeste?.red_flags)) {
       return renderTemplate(ORIENTATION_TEMPLATES.o6_sales_system_fragile, vars);
     }

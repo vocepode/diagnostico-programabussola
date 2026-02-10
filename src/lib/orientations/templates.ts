@@ -93,12 +93,12 @@ export const ORIENTATION_TEMPLATES = {
 
   o2_weakest_cardinal: {
     id: 2,
-    title: "ORIENTAÇÃO 2 — CARDEAL MAIS FRACO: {{cardeal}}",
+    title: "ORIENTAÇÃO 2 — Cardeal Mais Fraco: {{cardeal}}",
     sections: [
       {
         heading: "🎯 Diagnóstico central",
         body: [
-          "O cardeal mais fraco do seu diagnóstico hoje é: {{cardeal}}.",
+          "O cardeal mais fraco identificado no seu diagnóstico hoje é: {{cardeal}}.",
           "Existe um ponto estrutural do negócio que está fragilizado e hoje limita o crescimento como um todo.",
           "Mesmo que outras áreas estejam performando bem, este cardeal específico está operando abaixo do nível mínimo saudável e exige atenção prioritária.",
           "No método COMPASS, crescimento sustentável não acontece de forma isolada. Um único sistema fraco gera sobrecarga nos demais e cria uma falsa sensação de avanço, quando na prática o negócio está compensando falhas estruturais com esforço excessivo.",
@@ -188,7 +188,7 @@ export const ORIENTATION_TEMPLATES = {
 
   o4_execution_without_governance: {
     id: 4,
-    title: "ORIENTAÇÃO 4 — ESCALA SEM SUSTENTAÇÃO",
+    title: "ORIENTAÇÃO 7 — ESCALA SEM SUSTENTAÇÃO",
     sections: [
       {
         heading: "📍 O que este resultado está dizendo sobre o negócio",
@@ -241,7 +241,7 @@ export const ORIENTATION_TEMPLATES = {
 
   o5_scale_ready: {
     id: 5,
-    title: "ORIENTAÇÃO 5 — POTENCIAL DE ESCALA (CENÁRIO MADURO)",
+    title: "CENÁRIO MADURO — Potencial de escala",
     sections: [
       {
         heading: "📍 O QUE IDENTIFICAMOS",
@@ -313,7 +313,7 @@ export const ORIENTATION_TEMPLATES = {
 
   o6_sales_system_fragile: {
     id: 6,
-    title: "ORIENTAÇÃO 6 — SISTEMA DE VENDAS FRÁGIL",
+    title: "ORIENTAÇÃO 4 — SISTEMA DE VENDAS FRÁGIL",
     sections: [
       {
         heading: "📍 O que este resultado está dizendo sobre o negócio",
@@ -363,7 +363,7 @@ export const ORIENTATION_TEMPLATES = {
 
   o7_dispersion: {
     id: 7,
-    title: "ORIENTAÇÃO 7 — DISPERSÃO ESTRATÉGICA",
+    title: "ORIENTAÇÃO 5 — DISPERSÃO ESTRATÉGICA",
     sections: [
       {
         heading: "📍 O que esta orientação revela sobre o negócio",
