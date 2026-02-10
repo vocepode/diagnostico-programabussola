@@ -267,7 +267,7 @@
               "type": "single_choice",
               "options": [
                 { "label": "Está bem distribuído", "score": 100 },
-                { "label": "Um canal, pessoa ou produto", "score": 50 },
+                { "label": "Um canal, pessoa ou produto/serviço", "score": 50 },
                 { "label": "Totalmente concentrado", "score": 0 }
               ],
               "redFlagIf": ["Totalmente concentrado"]

@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth";
+import { getDiagnosisById } from "@/lib/db/diagnoses";
 import { loadCompassWestTemplate } from "@/lib/diagnostic/template";
 import { getAnswersByDiagnosisId, upsertAnswer } from "@/lib/db/answers";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
@@ -54,23 +55,29 @@ export default async function WestWizardPage({
   await requireUser();
   const { id: diagnosisId } = await params;
 
-  const template = await loadCompassWestTemplate();
-  const answers = await getAnswersByDiagnosisId(diagnosisId);
+  const [template, answers, diagnosis] = await Promise.all([
+    loadCompassWestTemplate(),
+    getAnswersByDiagnosisId(diagnosisId),
+    getDiagnosisById(diagnosisId),
+  ]);
   const answerMap = new Map(
     answers.map((a) => [
       a.question_id,
       (a.value as { value?: string } | null)?.value ?? "",
     ]),
   );
-
-  const title = template.diagnostic.meta.name;
+  const headerSub = diagnosis
+    ? `${diagnosis.contact_name} - ${diagnosis.company_name} • ${diagnosis.program_cycle}`
+    : "";
 
   return (
     <div className="space-y-6">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-xl font-semibold">{title}</h1>
-          <p className="text-sm text-neutral-600">Preenchimento do OESTE (Sistema de Vendas)</p>
+          <h1 className="text-xl font-semibold">
+            Carta de Navegação — Oeste | Sistema de Vendas
+            {headerSub ? ` | ${headerSub}` : ""}
+          </h1>
         </div>
         <form action={`/diagnoses/${diagnosisId}/west/dashboard`}>
           <Button variant="secondary" type="submit">

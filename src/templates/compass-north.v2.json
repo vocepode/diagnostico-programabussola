@@ -90,7 +90,7 @@
           "questions": [
             {
               "id": "pv_1",
-              "text": "Eu sei exatamente qual transformação meu produto gera?",
+              "text": "Eu sei exatamente qual transformação meu produto/serviço gera?",
               "type": "single_choice",
               "options": ["Sim", "Mais ou menos", "Não"]
             },
@@ -158,7 +158,7 @@
           "questions": [
             {
               "id": "port_1",
-              "text": "Meus produtos e serviços estão organizados em uma esteira clara?",
+              "text": "Meus produtos/serviços estão organizados em uma esteira clara?",
               "type": "single_choice",
               "options": ["Sim", "Parcialmente", "Não"]
             },
@@ -170,7 +170,7 @@
             },
             {
               "id": "port_3",
-              "text": "Meus produtos reforçam meu posicionamento?",
+              "text": "Meus produtos/serviços reforçam meu posicionamento?",
               "type": "single_choice",
               "options": ["Sim", "Mais ou menos", "Não"]
             }

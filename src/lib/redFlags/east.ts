@@ -36,7 +36,7 @@ export function computeEastRedFlags({
         flags.push({
           id: `rf_${q.id}`,
           questionId: q.id,
-          title: "Ruído na comunicação",
+          title: `Ruído na comunicação — ${lateral.name}`,
           meaning: `${lateral.name}: "${q.text}" está no pior cenário.`,
           consequence: "A presença vira improviso e a conversão tende a cair.",
           firstFix: "Revisar mensagem, bio/primeira dobra e intenção do conteúdo antes de escalar volume.",

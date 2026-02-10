@@ -166,7 +166,15 @@ export default async function PdfCompassPage({
           ) : (
             <Card>
               <CardHeader className="space-y-1">
-                <div className="text-sm text-neutral-600">🧭 ORIENTAÇÃO ESTRATÉGICA DO CICLO</div>
+                <div className="text-sm text-neutral-600">
+                  {(() => {
+                    const m = orientation.title.match(/ORIENTAÇÃO \d+ —\s*(.+)/i);
+                    const analise = m
+                      ? m[1].replace(/\w\S*/g, (w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+                      : orientation.title;
+                    return <>Análise: {analise}</>;
+                  })()}
+                </div>
                 <div className="text-2xl font-semibold">{orientation.title}</div>
                 <div className="text-sm text-neutral-600">
                   Data do Diagnóstico: {diagnosis.diagnosis_date} • Empresa: {diagnosis.company_name} • Mentor:{" "}

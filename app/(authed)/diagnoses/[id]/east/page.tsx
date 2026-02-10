@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth";
+import { getDiagnosisById } from "@/lib/db/diagnoses";
 import { loadCompassEastTemplate } from "@/lib/diagnostic/template";
 import { getAnswersByDiagnosisId, upsertAnswer } from "@/lib/db/answers";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
@@ -62,25 +63,29 @@ export default async function EastWizardPage({
   await requireUser();
   const { id: diagnosisId } = await params;
 
-  const template = await loadCompassEastTemplate();
-  const answers = await getAnswersByDiagnosisId(diagnosisId);
+  const [template, answers, diagnosis] = await Promise.all([
+    loadCompassEastTemplate(),
+    getAnswersByDiagnosisId(diagnosisId),
+    getDiagnosisById(diagnosisId),
+  ]);
   const answerMap = new Map(
     answers.map((a) => [
       a.question_id,
       (a.value as { value?: string } | null)?.value ?? "",
     ]),
   );
-
-  const title = template.diagnostic.meta.name;
+  const headerSub = diagnosis
+    ? `${diagnosis.contact_name} - ${diagnosis.company_name} • ${diagnosis.program_cycle}`
+    : "";
 
   return (
     <div className="space-y-6">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-xl font-semibold">{title}</h1>
-          <p className="text-sm text-neutral-600">
-            Preenchimento do LESTE (Presença & Comunicação)
-          </p>
+          <h1 className="text-xl font-semibold">
+            Carta de Navegação — Leste | Presença & Comunicação
+            {headerSub ? ` | ${headerSub}` : ""}
+          </h1>
         </div>
         <form action={`/diagnoses/${diagnosisId}/east/dashboard`}>
           <Button variant="secondary" type="submit">

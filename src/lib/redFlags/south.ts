@@ -53,7 +53,7 @@ export function computeSouthRedFlags({
       flags.push({
         id: `rf_${q.id}`,
         questionId: q.id,
-        title: "Risco de colapso de sustentação",
+        title: `Risco de colapso de sustentação — ${lateral.name}`,
         meaning: `${lateral.name}: "${q.text}" está no pior cenário.`,
         consequence: "O crescimento tende a aumentar ruído, ansiedade e dependência do dono, degradando operação e caixa.",
         firstFix: firstFixForLateral(lateral.id),

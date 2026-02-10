@@ -89,7 +89,7 @@ export default async function DiagnosesPage() {
         <div>
           <h1 className="text-xl font-semibold">Diagnósticos</h1>
           <p className="text-sm text-neutral-600">
-            Carta de Navegação — NORTE (Direção), LESTE (Presença & Comunicação), OESTE (Vendas) e SUL (Governo & Sustentação)
+            Carta de navegação é o diagnóstico estratégico que traduz o método COMPASS em leitura prática do negócio. Ela mostra, de forma clara e visual, como estão a direção (Norte), a comunicação (Leste), as vendas (Oeste) e a gestão (Sul), revelando onde o negócio está alinhado, onde trava e por quê. A partir dela, fica evidente qual deve ser a prioridade real do ciclo sem improviso, sem achismo.
           </p>
         </div>
         <Link href="/diagnoses/new">
@@ -124,22 +124,24 @@ export default async function DiagnosesPage() {
                     return (
                       <>
                         <div className="flex items-center justify-between gap-3">
-                          <div className="text-xs text-white/70">Diagnóstico final</div>
+                          <div className="text-xs text-white/70">
+                            {d.diagnosis_type === "cycle_review" ? "Revisão de ciclo" : "Diagnóstico inicial"}
+                          </div>
                           <FinalStatusBadge done={ready} doneCount={doneCount} />
                         </div>
-                        <div className="text-lg font-semibold mt-1">Rosa dos Ventos</div>
-                  <div className="text-sm text-white/70 mt-1">
-                    Orientação do ciclo + PDF geral
-                  </div>
+                        <div className="text-lg font-semibold mt-1">Programa Bússola</div>
+                        <div className="text-sm text-white/70 mt-1">
+                          Rosa dos ventos finalizada
+                        </div>
                         <div className="mt-1 text-xs text-white/60">
                           {ready
                             ? "Todos os pilares finalizados."
                             : "Finalize os 4 pilares para liberar o relatório final."}
                         </div>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    <Link href={`/diagnoses/${d.id}/compass`}>
-                      <Button variant="secondary">Abrir</Button>
-                    </Link>
+                        <div className="mt-4 flex flex-wrap gap-2">
+                          <Link href={`/diagnoses/${d.id}/compass`}>
+                            <Button variant="secondary">Acessar</Button>
+                          </Link>
                           {ready ? (
                             <Link href={`/api/pdf/compass/${d.id}`}>
                               <Button variant="ghost">Baixar PDF</Button>
@@ -149,7 +151,7 @@ export default async function DiagnosesPage() {
                               Baixar PDF
                             </Button>
                           )}
-                  </div>
+                        </div>
                       </>
                     );
                   })()}

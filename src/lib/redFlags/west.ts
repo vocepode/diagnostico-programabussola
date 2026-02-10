@@ -48,7 +48,7 @@ export function computeWestRedFlags({
         id: `rf_${q.id}`,
         questionId: q.id,
         lateralId: lateral.id,
-        title: "Gargalo crítico de vendas",
+        title: `Gargalo crítico de vendas — ${lateral.name}`,
         meaning: `${lateral.name}: "${q.text}" está no pior cenário (score 0).`,
         consequence: "O sistema depende de esforço heroico, perde previsibilidade e a conversão tende a oscilar.",
         firstFix: firstFixByLateral(lateral.id),

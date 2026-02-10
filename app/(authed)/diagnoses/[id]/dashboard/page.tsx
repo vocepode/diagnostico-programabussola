@@ -61,13 +61,12 @@ export default async function NorthDashboardPage({
     <div className="space-y-6">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-xl font-semibold">Dashboard — NORTE</h1>
-          <p className="text-sm text-neutral-600">
-            Score geral, colaterais, red flags e próximos passos
-          </p>
+          <h1 className="text-xl font-semibold">
+            Dashboard — Norte | Direção & Posicionamento
+          </h1>
           {diagnosis ? (
-            <p className="text-sm text-neutral-600 mt-1">
-              {diagnosis.company_name} • {diagnosis.contact_name} • {diagnosis.program_cycle}
+            <p className="text-sm text-neutral-600 mt-1 font-normal">
+              {diagnosis.contact_name} - {diagnosis.company_name} • {diagnosis.program_cycle}
             </p>
           ) : null}
         </div>

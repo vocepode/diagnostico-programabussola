@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { unstable_noStore as noStore } from "next/cache";
 import { requireUser } from "@/lib/auth";
 import { getDiagnosisById } from "@/lib/db/diagnoses";
 import { getAnswersByDiagnosisId } from "@/lib/db/answers";
@@ -7,6 +8,8 @@ import { computeOrientation } from "@/lib/orientations/engine";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { NorthRadar } from "@/components/charts/NorthRadar";
+
+export const dynamic = "force-dynamic";
 
 function cardinalLabel(c: string) {
   if (c === "NORTE") return "NORTE (Direção)";
@@ -29,6 +32,7 @@ export default async function CompassDashboardPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  noStore();
   await requireUser();
   const { id: diagnosisId } = await params;
 
@@ -173,7 +177,15 @@ export default async function CompassDashboardPage({
         ) : (
           <Card>
             <CardHeader className="space-y-1">
-              <div className="text-sm text-neutral-600">Orientação</div>
+              <div className="text-sm text-neutral-600">
+                {(() => {
+                  const m = orientation.title.match(/ORIENTAÇÃO \d+ —\s*(.+)/i);
+                  const analise = m
+                    ? m[1].replace(/\w\S*/g, (w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+                    : orientation.title;
+                  return <>Análise: {analise}</>;
+                })()}
+              </div>
               <div className="text-xl font-semibold">{orientation.title}</div>
               <div className="text-sm text-neutral-600">
                 Empresa: <span className="font-medium text-neutral-900">{diagnosis.company_name}</span>{" "}
