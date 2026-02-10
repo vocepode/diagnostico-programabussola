@@ -1,0 +1,228 @@
+{
+  "diagnostic": {
+    "meta": {
+      "name": "Carta de Navegação — NORTE (Direção)",
+      "method": "COMPASS",
+      "version": "2.0",
+      "description": "Diagnóstico estratégico do Norte do negócio. Define direção, critérios de decisão e coerência estratégica.",
+      "outputs": ["dashboard", "pdf"]
+    },
+    "scoring": {
+      "scale": {
+        "positive": { "yes": 100, "partial": 50, "no": 0 },
+        "negative": { "rarely": 100, "sometimes": 50, "always": 0 }
+      },
+      "levels": [
+        {
+          "min": 0,
+          "max": 39,
+          "label": "Crítico",
+          "description": "Sem direção clara. Decisões reativas e alto risco estratégico."
+        },
+        {
+          "min": 40,
+          "max": 59,
+          "label": "Instável",
+          "description": "Existe intenção estratégica, mas falta clareza e sustentação."
+        },
+        {
+          "min": 60,
+          "max": 74,
+          "label": "Em Construção",
+          "description": "Base correta, porém inconsistência entre discurso e prática."
+        },
+        {
+          "min": 75,
+          "max": 89,
+          "label": "Alinhado",
+          "description": "Direção clara, decisões mais seguras e coerentes."
+        },
+        {
+          "min": 90,
+          "max": 100,
+          "label": "Dominante",
+          "description": "Norte sólido, defendido e replicável."
+        }
+      ]
+    },
+    "cardinal": {
+      "name": "NORTE",
+      "weight": 100,
+      "goal": "Definir com clareza para onde o negócio está indo, por quê, e com qual critério decide.",
+      "laterals": [
+        {
+          "id": "positioning",
+          "name": "Posicionamento",
+          "weight": 25,
+          "tools": ["Matrioska", "Laddering", "Reflexão Estratégica"],
+          "questions": [
+            {
+              "id": "pos_1",
+              "text": "Hoje eu consigo explicar meu negócio em 1 frase clara?",
+              "type": "single_choice",
+              "options": ["Sim", "Mais ou menos", "Não"]
+            },
+            {
+              "id": "pos_2",
+              "text": "Meu mercado, nicho, subnicho e segmento estão bem definidos e assumidos?",
+              "type": "single_choice",
+              "options": ["Sim", "Parcialmente", "Não"]
+            },
+            {
+              "id": "pos_3",
+              "text": "As pessoas entendem por que comprar de mim e não do concorrente?",
+              "type": "single_choice",
+              "options": ["Sim", "Às vezes", "Não"]
+            },
+            {
+              "id": "pos_4",
+              "text": "Eu sinto orgulho do que comunico hoje?",
+              "type": "single_choice",
+              "options": ["Sim", "Não", "Sinto que estou improvisando"]
+            }
+          ]
+        },
+        {
+          "id": "value_proposition",
+          "name": "Proposta de Valor",
+          "weight": 20,
+          "tools": ["Laddering", "Proposta de Valor"],
+          "questions": [
+            {
+              "id": "pv_1",
+              "text": "Eu sei exatamente qual transformação meu produto gera?",
+              "type": "single_choice",
+              "options": ["Sim", "Mais ou menos", "Não"]
+            },
+            {
+              "id": "pv_2",
+              "text": "Minha proposta de valor está clara no conteúdo, na venda e no atendimento?",
+              "type": "single_choice",
+              "options": ["Sim", "Parcialmente", "Não"]
+            },
+            {
+              "id": "pv_3",
+              "text": "Meu preço é frequentemente questionado?",
+              "type": "single_choice",
+              "options": ["Raramente", "Às vezes", "Sempre"],
+              "scoring": "negative"
+            }
+          ]
+        },
+        {
+          "id": "audience",
+          "name": "Audiência",
+          "weight": 20,
+          "tools": ["Persona", "Análise de Público Real"],
+          "questions": [
+            {
+              "id": "aud_1",
+              "text": "Eu sei exatamente quem é meu cliente ideal hoje?",
+              "type": "single_choice",
+              "options": ["Sim", "Tenho uma ideia", "Não"]
+            },
+            {
+              "id": "aud_2",
+              "text": "A maior parte da minha audiência:",
+              "type": "single_choice",
+              "options": ["Entende meu valor", "Gosta, mas não compra", "Só pede preço"]
+            },
+            {
+              "id": "aud_3",
+              "text": "Meu conteúdo atrai:",
+              "type": "single_choice",
+              "options": ["Pessoas qualificadas", "Pessoas genéricas", "Pessoas fora do perfil"]
+            },
+            {
+              "id": "aud_open_1",
+              "text": "Quem é o cliente que mais dá lucro hoje?",
+              "type": "open"
+            },
+            {
+              "id": "aud_open_2",
+              "text": "Quem é o cliente que mais gera desgaste hoje?",
+              "type": "open"
+            },
+            {
+              "id": "aud_open_3",
+              "text": "Qual cliente eu gostaria de ter em maior volume?",
+              "type": "open"
+            }
+          ]
+        },
+        {
+          "id": "portfolio",
+          "name": "Portfólio",
+          "weight": 15,
+          "tools": ["Esteira de Produtos", "Organização de Ofertas"],
+          "questions": [
+            {
+              "id": "port_1",
+              "text": "Meus produtos e serviços estão organizados em uma esteira clara?",
+              "type": "single_choice",
+              "options": ["Sim", "Parcialmente", "Não"]
+            },
+            {
+              "id": "port_2",
+              "text": "Hoje eu sinto que:",
+              "type": "single_choice",
+              "options": ["Tenho foco claro", "Tenho muitas frentes abertas", "Vivo apagando incêndio"]
+            },
+            {
+              "id": "port_3",
+              "text": "Meus produtos reforçam meu posicionamento?",
+              "type": "single_choice",
+              "options": ["Sim", "Mais ou menos", "Não"]
+            }
+          ]
+        },
+        {
+          "id": "strategic_decision",
+          "name": "Decisão Estratégica do Ciclo",
+          "weight": 10,
+          "questions": [
+            {
+              "id": "dec_1",
+              "text": "Existe UMA decisão estratégica principal para este ciclo?",
+              "type": "single_choice",
+              "options": ["Sim", "Existem várias", "Nenhuma clara"]
+            },
+            {
+              "id": "dec_2",
+              "text": "O time sabe qual é essa prioridade?",
+              "type": "single_choice",
+              "options": ["Sim", "Alguns sabem", "Não"]
+            },
+            {
+              "id": "dec_3",
+              "text": "Minhas decisões diárias:",
+              "type": "single_choice",
+              "options": ["Respeitam essa prioridade", "Às vezes conflitam", "São reativas"]
+            }
+          ]
+        },
+        {
+          "id": "choice_criteria",
+          "name": "Critério de Escolha",
+          "weight": 10,
+          "questions": [
+            {
+              "id": "crit_1",
+              "text": "Eu consigo dizer 'não' para oportunidades que não fazem sentido?",
+              "type": "single_choice",
+              "options": ["Sim", "Com dificuldade", "Não"]
+            },
+            {
+              "id": "crit_2",
+              "text": "Já aceitei projetos ou ofertas que me afastaram do meu Norte?",
+              "type": "single_choice",
+              "options": ["Não", "Algumas vezes", "Muitas vezes"],
+              "scoring": "negative"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
+

@@ -1,0 +1,288 @@
+{
+  "diagnostic": {
+    "meta": {
+      "name": "Carta de Navegação — SUL (Governo & Sustentação)",
+      "method": "COMPASS",
+      "version": "SOUTH-1",
+      "description": "Avalia se o negócio possui estrutura, governo e processos para sustentar crescimento sem colapsar pessoas, caixa ou operação.",
+      "outputs": ["dashboard", "pdf"]
+    },
+    "scoring": {
+      "mode": "explicit_points",
+      "maxScore": 100,
+      "levels": [
+        {
+          "min": 0,
+          "max": 30,
+          "label": "Crítico",
+          "description": "Estrutura frágil e dependente. Crescimento tende a colapsar pessoas, caixa e operação."
+        },
+        {
+          "min": 31,
+          "max": 55,
+          "label": "Instável",
+          "description": "Existem partes do governo, mas sem cadência/registro. Decisões oscilam e o sistema sofre."
+        },
+        {
+          "min": 56,
+          "max": 75,
+          "label": "Estruturado",
+          "description": "Rituais e processos existem, porém ainda com gargalos e dependências relevantes."
+        },
+        {
+          "min": 76,
+          "max": 90,
+          "label": "Previsível",
+          "description": "Governo sólido, rotinas previsíveis, time sustentando e decisões acompanhadas."
+        },
+        {
+          "min": 91,
+          "max": 100,
+          "label": "Escalável",
+          "description": "Sistema de governo maduro e replicável. O negócio cresce sem colapsar."
+        }
+      ]
+    },
+    "cardinal": {
+      "name": "SUL",
+      "weight": 100,
+      "goal": "Avaliar se o negócio possui estrutura, governo e processos para sustentar crescimento sem colapsar pessoas, caixa ou operação.",
+      "laterals": [
+        {
+          "id": "SUL-01",
+          "name": "Rituais & Rotina de Gestão",
+          "weight": 25,
+          "questions": [
+            {
+              "id": "SUL-01-Q01",
+              "text": "Existem reuniões de gestão com frequência definida?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim, diárias, semanais e mensais", "score": 100 },
+                { "label": "Algumas existem, mas são irregulares", "score": 50 },
+                { "label": "Não existem rituais definidos", "score": 0 }
+              ],
+              "redFlagIf": ["Não existem rituais definidos"]
+            },
+            {
+              "id": "SUL-01-Q02",
+              "text": "As reuniões têm pauta, objetivo e encaminhamentos claros?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim, sempre", "score": 100 },
+                { "label": "Às vezes", "score": 50 },
+                { "label": "Não, são conversas soltas", "score": 0 }
+              ],
+              "redFlagIf": ["Não, são conversas soltas"]
+            },
+            {
+              "id": "SUL-01-Q03",
+              "text": "Quando algo dá errado, existe um processo claro para resolver?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim, todos sabem o que fazer", "score": 100 },
+                { "label": "Depende da situação", "score": 50 },
+                { "label": "Depende sempre de um sócio", "score": 0 }
+              ],
+              "redFlagIf": ["Depende sempre de um sócio"]
+            },
+            {
+              "id": "SUL-01-Q04",
+              "text": "A rotina de gestão reduz ansiedade ou gera mais pressão?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Reduz ansiedade", "score": 100 },
+                { "label": "Não interfere muito", "score": 50 },
+                { "label": "Gera mais pressão", "score": 0 }
+              ],
+              "redFlagIf": ["Gera mais pressão"]
+            }
+          ]
+        },
+        {
+          "id": "SUL-02",
+          "name": "Decisão & Governo",
+          "weight": 25,
+          "questions": [
+            {
+              "id": "SUL-02-Q01",
+              "text": "Está claro quem toma a decisão final no negócio?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim, está claro para todos", "score": 100 },
+                { "label": "Mais ou menos", "score": 50 },
+                { "label": "Não está claro", "score": 0 }
+              ],
+              "redFlagIf": ["Não está claro"]
+            },
+            {
+              "id": "SUL-02-Q02",
+              "text": "As decisões seguem critérios ou são reativas?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Seguem critérios claros", "score": 100 },
+                { "label": "Às vezes reativas", "score": 50 },
+                { "label": "Majoritariamente reativas", "score": 0 }
+              ],
+              "redFlagIf": ["Majoritariamente reativas"]
+            },
+            {
+              "id": "SUL-02-Q03",
+              "text": "Decisões importantes são registradas e acompanhadas?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim", "score": 100 },
+                { "label": "Às vezes", "score": 50 },
+                { "label": "Não", "score": 0 }
+              ],
+              "redFlagIf": ["Não"]
+            },
+            {
+              "id": "SUL-02-Q04",
+              "text": "Existe alinhamento entre sócios/liderança?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Alinhamento claro", "score": 100 },
+                { "label": "Concordam em partes", "score": 50 },
+                { "label": "Conflitos frequentes", "score": 0 }
+              ],
+              "redFlagIf": ["Conflitos frequentes"]
+            }
+          ]
+        },
+        {
+          "id": "SUL-03",
+          "name": "Estrutura de Time",
+          "weight": 20,
+          "questions": [
+            {
+              "id": "SUL-03-Q01",
+              "text": "Existe um organograma definido?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim", "score": 100 },
+                { "label": "Parcial", "score": 50 },
+                { "label": "Não", "score": 0 }
+              ],
+              "redFlagIf": ["Não"]
+            },
+            {
+              "id": "SUL-03-Q02",
+              "text": "Funções e responsabilidades são claras?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim", "score": 100 },
+                { "label": "Mais ou menos", "score": 50 },
+                { "label": "Não", "score": 0 }
+              ],
+              "redFlagIf": ["Não"]
+            },
+            {
+              "id": "SUL-03-Q03",
+              "text": "Existe treinamento ao contratar alguém?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim, estruturado", "score": 100 },
+                { "label": "Informal", "score": 50 },
+                { "label": "Não", "score": 0 }
+              ],
+              "redFlagIf": ["Não"]
+            },
+            {
+              "id": "SUL-03-Q04",
+              "text": "Promoções e demissões seguem critérios claros?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim", "score": 100 },
+                { "label": "Às vezes", "score": 50 },
+                { "label": "Não", "score": 0 }
+              ],
+              "redFlagIf": ["Não"]
+            }
+          ]
+        },
+        {
+          "id": "SUL-04",
+          "name": "IA & Automação",
+          "weight": 15,
+          "questions": [
+            {
+              "id": "SUL-04-Q01",
+              "text": "Qual o nível de conhecimento em IA?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Avançado", "score": 100 },
+                { "label": "Básico", "score": 50 },
+                { "label": "Nenhum", "score": 0 }
+              ],
+              "redFlagIf": ["Nenhum"]
+            },
+            {
+              "id": "SUL-04-Q02",
+              "text": "IA já é usada no dia a dia do negócio?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim, integrada", "score": 100 },
+                { "label": "Pontual", "score": 50 },
+                { "label": "Não", "score": 0 }
+              ],
+              "redFlagIf": ["Não"]
+            },
+            {
+              "id": "SUL-04-Q03",
+              "text": "Existe clareza de como automação pode acelerar o negócio?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim", "score": 100 },
+                { "label": "Mais ou menos", "score": 50 },
+                { "label": "Não", "score": 0 }
+              ],
+              "redFlagIf": ["Não"]
+            }
+          ]
+        },
+        {
+          "id": "SUL-05",
+          "name": "Gargalos & Dependências",
+          "weight": 15,
+          "questions": [
+            {
+              "id": "SUL-05-Q01",
+              "text": "O negócio depende excessivamente de uma pessoa?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Não", "score": 100 },
+                { "label": "Em alguns pontos", "score": 50 },
+                { "label": "Sim, totalmente", "score": 0 }
+              ],
+              "redFlagIf": ["Sim, totalmente"]
+            },
+            {
+              "id": "SUL-05-Q02",
+              "text": "Existem gargalos que travam crescimento?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Poucos e mapeados", "score": 100 },
+                { "label": "Alguns", "score": 50 },
+                { "label": "Muitos e invisíveis", "score": 0 }
+              ],
+              "redFlagIf": ["Muitos e invisíveis"]
+            },
+            {
+              "id": "SUL-05-Q03",
+              "text": "Se um sócio se ausentar por 30 dias, o negócio funciona?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim", "score": 100 },
+                { "label": "Com dificuldade", "score": 50 },
+                { "label": "Não", "score": 0 }
+              ],
+              "redFlagIf": ["Não"]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
+

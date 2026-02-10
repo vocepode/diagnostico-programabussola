@@ -1,0 +1,204 @@
+{
+  "diagnostic": {
+    "meta": {
+      "name": "Carta de Navegação — LESTE (Presença & Comunicação)",
+      "method": "COMPASS",
+      "version": "EAST-1",
+      "description": "LESTE define como o negócio é percebido, entendido e lembrado pelo mercado.",
+      "outputs": ["dashboard"]
+    },
+    "scoring": {
+      "mode": "explicit_points",
+      "maxScore": 25,
+      "levels": [
+        {
+          "min": 20,
+          "max": 25,
+          "label": "LESTE ALINHADO",
+          "description": "Comunicação clara, estratégica e com intenção definida."
+        },
+        {
+          "min": 13,
+          "max": 19,
+          "label": "LESTE EM AJUSTE",
+          "description": "Boa base, mas com ruídos de clareza, ritmo ou intenção."
+        },
+        {
+          "min": 0,
+          "max": 12,
+          "label": "LESTE FRÁGIL",
+          "description": "Presença improvisada, confusa e com alto custo de energia."
+        }
+      ]
+    },
+    "cardinal": {
+      "name": "LESTE",
+      "weight": 25,
+      "goal": "Avaliar se a comunicação do negócio gera clareza, intenção e conexão — ou ruído e improviso.",
+      "laterals": [
+        {
+          "id": "clareza_mensagem",
+          "name": "Clareza da Mensagem",
+          "weight": 5,
+          "questions": [
+            {
+              "id": "leste_01",
+              "text": "Quando alguém chega nos perfis sociais do meu negócio hoje, entende claramente o que eu faço?",
+              "type": "single_choice",
+              "weight": 2,
+              "options": [
+                { "label": "Sim, com facilidade", "score": 2 },
+                { "label": "Entende mais ou menos", "score": 1 },
+                { "label": "Fica confuso", "score": 0 }
+              ],
+              "redFlag": true
+            },
+            {
+              "id": "leste_02",
+              "text": "Eu consigo resumir minha mensagem principal sem precisar explicar demais?",
+              "type": "single_choice",
+              "weight": 3,
+              "options": [
+                { "label": "Sim", "score": 3 },
+                { "label": "Com esforço", "score": 1 },
+                { "label": "Não", "score": 0 }
+              ],
+              "redFlag": true
+            }
+          ]
+        },
+        {
+          "id": "conteudo_intencional",
+          "name": "Conteúdo Estratégico & Intencional",
+          "weight": 7,
+          "questions": [
+            {
+              "id": "leste_03",
+              "text": "Minhas editorias e temas criados no Método COMPASS estão sendo usados para gerar ideias de conteúdo?",
+              "type": "single_choice",
+              "weight": 2,
+              "options": [
+                { "label": "Sim", "score": 2 },
+                { "label": "Às vezes", "score": 1 },
+                { "label": "Não", "score": 0 }
+              ]
+            },
+            {
+              "id": "leste_04",
+              "text": "Meu conteúdo hoje tem intenção, clareza e objetivo definido?",
+              "type": "single_choice",
+              "weight": 3,
+              "options": [
+                { "label": "Sim", "score": 3 },
+                { "label": "Alguns sim, outros não", "score": 1 },
+                { "label": "Não, posto o que dá", "score": 0 }
+              ],
+              "redFlag": true
+            },
+            {
+              "id": "leste_05",
+              "text": "Minha criação e produção de conteúdo é organizada?",
+              "type": "single_choice",
+              "weight": 2,
+              "options": [
+                { "label": "Sim", "score": 2 },
+                { "label": "Às vezes", "score": 1 },
+                { "label": "Não", "score": 0 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "funil_conteudo",
+          "name": "Funil de Conteúdo (C1, C2, C3)",
+          "weight": 5,
+          "questions": [
+            {
+              "id": "leste_06",
+              "text": "Eu sei diferenciar claramente meus conteúdos em C1, C2 e C3?",
+              "type": "single_choice",
+              "weight": 2,
+              "options": [
+                { "label": "Sim", "score": 2 },
+                { "label": "Mais ou menos", "score": 1 },
+                { "label": "Não", "score": 0 }
+              ]
+            },
+            {
+              "id": "leste_07",
+              "text": "Hoje meu conteúdo respeita o momento da audiência antes de tentar vender?",
+              "type": "single_choice",
+              "weight": 3,
+              "options": [
+                { "label": "Sim", "score": 3 },
+                { "label": "Às vezes", "score": 1 },
+                { "label": "Não", "score": 0 }
+              ],
+              "redFlag": true
+            }
+          ]
+        },
+        {
+          "id": "canais_presenca",
+          "name": "Canais & Presença Digital",
+          "weight": 4,
+          "questions": [
+            {
+              "id": "leste_08",
+              "text": "Meus canais de comunicação são escolhidos estrategicamente?",
+              "type": "single_choice",
+              "weight": 2,
+              "options": [
+                { "label": "Sim", "score": 2 },
+                { "label": "Mais ou menos", "score": 1 },
+                { "label": "Não, estou em todos", "score": 0 }
+              ]
+            },
+            {
+              "id": "leste_09",
+              "text": "Eu sei exatamente para que uso tráfego orgânico e tráfego pago?",
+              "type": "single_choice",
+              "weight": 2,
+              "options": [
+                { "label": "Sim", "score": 2 },
+                { "label": "Tenho uma noção", "score": 1 },
+                { "label": "Não", "score": 0 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "consistencia",
+          "name": "Consistência & Ritmo",
+          "weight": 4,
+          "questions": [
+            {
+              "id": "leste_10",
+              "text": "Meu negócio tem uma frequência consistente de comunicação?",
+              "type": "single_choice",
+              "weight": 2,
+              "options": [
+                { "label": "Sim", "score": 2 },
+                { "label": "Irregular", "score": 1 },
+                { "label": "Não", "score": 0 }
+              ]
+            },
+            {
+              "id": "leste_11",
+              "text": "Quando fico dias sem postar, isso é estratégico ou por falta de organização?",
+              "type": "single_choice",
+              "weight": 2,
+              "options": [
+                { "label": "Estratégico", "score": 2 },
+                { "label": "Misto", "score": 1 },
+                { "label": "Desorganização", "score": 0 }
+              ],
+              "redFlag": true
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
+

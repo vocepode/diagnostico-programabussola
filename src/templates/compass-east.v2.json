@@ -1,0 +1,226 @@
+{
+  "diagnostic": {
+    "meta": {
+      "name": "Carta de Navegação — LESTE (Presença & Comunicação)",
+      "method": "COMPASS",
+      "version": "EAST-2",
+      "description": "LESTE define como o negócio é percebido, entendido e desejado antes da venda acontecer.",
+      "outputs": ["dashboard", "pdf"]
+    },
+    "scoring": {
+      "mode": "explicit_points",
+      "maxScore": 100,
+      "levels": [
+        {
+          "min": 80,
+          "max": 100,
+          "label": "LESTE FORTE",
+          "description": "Presença clara, estratégica e pronta para sustentar vendas."
+        },
+        {
+          "min": 50,
+          "max": 79,
+          "label": "LESTE EM AJUSTE",
+          "description": "Comunicação funciona, mas com vazamentos de clareza/consistência."
+        },
+        {
+          "min": 0,
+          "max": 49,
+          "label": "LESTE CRÍTICO",
+          "description": "Marketing amplifica ruído e compromete o sistema de vendas."
+        }
+      ]
+    },
+    "cardinal": {
+      "name": "LESTE",
+      "weight": 100,
+      "goal": "Avaliar se a comunicação do negócio gera clareza, autoridade e intenção de compra — ou se amplifica ruído.",
+      "laterals": [
+        {
+          "id": "L1",
+          "name": "Clareza da Mensagem",
+          "weight": 30,
+          "tools": ["Norte aplicado", "Teste dos 3 segundos", "Arquitetura da mensagem"],
+          "questions": [
+            {
+              "id": "L1Q1",
+              "text": "Quando alguém chega nos perfis do meu negócio hoje, entende claramente o que eu faço?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim, com facilidade", "score": 10 },
+                { "label": "Entende mais ou menos", "score": 5 },
+                { "label": "Fica confuso", "score": 0 }
+              ],
+              "redFlagIf": ["Fica confuso"]
+            },
+            {
+              "id": "L1Q2",
+              "text": "A pessoa entende claramente para QUEM é o meu negócio?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim", "score": 10 },
+                { "label": "Parcialmente", "score": 5 },
+                { "label": "Não", "score": 0 }
+              ],
+              "redFlagIf": ["Não"]
+            },
+            {
+              "id": "L1Q3",
+              "text": "Eu consigo resumir minha mensagem principal sem explicar demais?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim", "score": 10 },
+                { "label": "Com esforço", "score": 5 },
+                { "label": "Não", "score": 0 }
+              ],
+              "redFlagIf": ["Não"]
+            }
+          ]
+        },
+        {
+          "id": "L2",
+          "name": "Conteúdo com Intenção",
+          "weight": 25,
+          "tools": ["Mapa de Conteúdo", "Editorias", "Temas", "Funil C1 / C2 / C3"],
+          "questions": [
+            {
+              "id": "L2Q1",
+              "text": "Minhas editorias e temas criados no COMPASS estão sendo usados para gerar conteúdo?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim, com consistência", "score": 10 },
+                { "label": "Às vezes", "score": 5 },
+                { "label": "Não", "score": 0 }
+              ],
+              "redFlagIf": ["Não"]
+            },
+            {
+              "id": "L2Q2",
+              "text": "Meu conteúdo hoje tem intenção clara (atrair, aprofundar ou vender)?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim", "score": 10 },
+                { "label": "Alguns sim, outros não", "score": 5 },
+                { "label": "Não, posto o que dá", "score": 0 }
+              ],
+              "redFlagIf": ["Não, posto o que dá"]
+            },
+            {
+              "id": "L2Q3",
+              "text": "Eu sei diferenciar claramente conteúdos C1, C2 e C3?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim", "score": 10 },
+                { "label": "Mais ou menos", "score": 5 },
+                { "label": "Não", "score": 0 }
+              ],
+              "redFlagIf": ["Não"]
+            }
+          ]
+        },
+        {
+          "id": "L3",
+          "name": "Organização da Criação",
+          "weight": 20,
+          "tools": ["Rotina de conteúdo", "Esteira de criação", "Planejamento editorial"],
+          "questions": [
+            {
+              "id": "L3Q1",
+              "text": "Minha criação e produção de conteúdo é organizada?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim, tenho processo", "score": 10 },
+                { "label": "Às vezes", "score": 5 },
+                { "label": "Não", "score": 0 }
+              ],
+              "redFlagIf": ["Não"]
+            },
+            {
+              "id": "L3Q2",
+              "text": "Eu dependo do ânimo do dia para postar?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Não", "score": 10 },
+                { "label": "Às vezes", "score": 5 },
+                { "label": "Sim", "score": 0 }
+              ],
+              "redFlagIf": ["Sim"]
+            },
+            {
+              "id": "L3Q3",
+              "text": "Se eu precisasse delegar hoje, conseguiria?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim", "score": 10 },
+                { "label": "Parcialmente", "score": 5 },
+                { "label": "Não", "score": 0 }
+              ],
+              "redFlagIf": ["Não"]
+            }
+          ]
+        },
+        {
+          "id": "L4",
+          "name": "Canais & Presença Real",
+          "weight": 15,
+          "tools": ["Raio-X incorporado", "Hierarquia de canais", "Presença online e offline integrada"],
+          "questions": [
+            {
+              "id": "L4Q1",
+              "text": "Estou presente nos canais certos para meu público?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim", "score": 10 },
+                { "label": "Em parte", "score": 5 },
+                { "label": "Não", "score": 0 }
+              ],
+              "redFlagIf": ["Não"]
+            },
+            {
+              "id": "L4Q2",
+              "text": "Minha comunicação offline conversa com a online?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim", "score": 10 },
+                { "label": "Parcialmente", "score": 5 },
+                { "label": "Não", "score": 0 }
+              ],
+              "redFlagIf": ["Não"]
+            }
+          ]
+        },
+        {
+          "id": "L5",
+          "name": "Tráfego & Amplificação",
+          "weight": 10,
+          "tools": ["Leitura básica de métricas", "Integração conteúdo ↔ tráfego"],
+          "questions": [
+            {
+              "id": "L5Q1",
+              "text": "Eu sei analisar minimamente se um conteúdo performou bem?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim", "score": 10 },
+                { "label": "Mais ou menos", "score": 5 },
+                { "label": "Não", "score": 0 }
+              ],
+              "redFlagIf": ["Não"]
+            },
+            {
+              "id": "L5Q2",
+              "text": "Hoje, tráfego pago amplifica algo que já funciona no orgânico?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim", "score": 10 },
+                { "label": "Não faço tráfego", "score": 5 },
+                { "label": "Amplifica confusão", "score": 0 }
+              ],
+              "redFlagIf": ["Amplifica confusão"]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
+

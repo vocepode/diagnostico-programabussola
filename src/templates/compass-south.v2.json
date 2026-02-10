@@ -1,0 +1,303 @@
+{
+  "diagnostic": {
+    "meta": {
+      "name": "Carta de Navegação — SUL (Governo & Sustentação)",
+      "method": "COMPASS",
+      "version": "SOUTH-2",
+      "description": "SUL define quem governa o negócio, como as decisões acontecem e se a operação sustenta o crescimento sem quebrar pessoas, caixa e energia.",
+      "outputs": ["dashboard", "pdf"]
+    },
+    "scoring": {
+      "mode": "explicit_points",
+      "maxScore": 100,
+      "levels": [
+        {
+          "min": 0,
+          "max": 30,
+          "label": "Crítico",
+          "description": "Governo frágil e dependente. Crescimento tende a colapsar pessoas, caixa e energia."
+        },
+        {
+          "min": 31,
+          "max": 55,
+          "label": "Instável",
+          "description": "Existem partes do governo, mas sem padrão. Decisões oscilam e o sistema sofre."
+        },
+        {
+          "min": 56,
+          "max": 75,
+          "label": "Estruturado",
+          "description": "Estrutura funcional, porém com gargalos e dependências relevantes."
+        },
+        {
+          "min": 76,
+          "max": 90,
+          "label": "Previsível",
+          "description": "Governo sólido, rotinas previsíveis e decisões sustentadas por processo."
+        },
+        {
+          "min": 91,
+          "max": 100,
+          "label": "Escalável",
+          "description": "Sistema de governo maduro e replicável. Crescimento sem colapsar a operação."
+        }
+      ]
+    },
+    "cardinal": {
+      "name": "SUL",
+      "weight": 100,
+      "goal": "Avaliar se o negócio possui governo claro, estrutura de time, uso estratégico de IA e visão dos próprios gargalos para sustentar crescimento sem colapsar.",
+      "laterals": [
+        {
+          "id": "decisao_governo",
+          "name": "Decisão & Governo",
+          "weight": 30,
+          "questions": [
+            {
+              "id": "SUL-DG-01",
+              "text": "Hoje, está claro quem toma a decisão final no negócio?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim, é claro para todos", "score": 100 },
+                { "label": "Mais ou menos", "score": 50 },
+                { "label": "Não, gera conflito", "score": 0 }
+              ],
+              "redFlagIf": ["Não, gera conflito"]
+            },
+            {
+              "id": "SUL-DG-02",
+              "text": "As decisões estratégicas seguem critérios definidos ou são tomadas no feeling?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Seguem critérios claros", "score": 100 },
+                { "label": "Às vezes", "score": 50 },
+                { "label": "São reativas", "score": 0 }
+              ],
+              "redFlagIf": ["São reativas"]
+            },
+            {
+              "id": "SUL-DG-03",
+              "text": "Quando algo dá errado, o time sabe o que fazer ou tudo depende de um sócio?",
+              "type": "single_choice",
+              "options": [
+                { "label": "O time sabe agir", "score": 100 },
+                { "label": "Depende de algumas pessoas", "score": 50 },
+                { "label": "Depende totalmente de um sócio", "score": 0 }
+              ],
+              "redFlagIf": ["Depende totalmente de um sócio"]
+            },
+            {
+              "id": "SUL-DG-04",
+              "text": "Existe separação clara entre operação do dia a dia e decisões estratégicas?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim", "score": 100 },
+                { "label": "Parcialmente", "score": 50 },
+                { "label": "Não", "score": 0 }
+              ],
+              "redFlagIf": ["Não"]
+            },
+            {
+              "id": "SUL-DG-05",
+              "text": "As decisões importantes costumam:",
+              "type": "single_choice",
+              "options": [
+                { "label": "Resolver o problema na raiz", "score": 100 },
+                { "label": "Apagar incêndios", "score": 50 },
+                { "label": "Criar novos problemas", "score": 0 }
+              ],
+              "redFlagIf": ["Criar novos problemas"]
+            }
+          ]
+        },
+        {
+          "id": "estrutura_time",
+          "name": "Estrutura de Time",
+          "weight": 30,
+          "questions": [
+            {
+              "id": "SUL-ET-01",
+              "text": "Existe um organograma claro, mesmo que simples?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim", "score": 100 },
+                { "label": "Mais ou menos", "score": 50 },
+                { "label": "Não", "score": 0 }
+              ],
+              "redFlagIf": ["Não"]
+            },
+            {
+              "id": "SUL-ET-02",
+              "text": "Funções e responsabilidades por cargo estão bem definidas?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim", "score": 100 },
+                { "label": "Parcialmente", "score": 50 },
+                { "label": "Não", "score": 0 }
+              ],
+              "redFlagIf": ["Não"]
+            },
+            {
+              "id": "SUL-ET-03",
+              "text": "Quando alguém entra na empresa, recebe treinamento estruturado?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim", "score": 100 },
+                { "label": "Às vezes", "score": 50 },
+                { "label": "Não", "score": 0 }
+              ],
+              "redFlagIf": ["Não"]
+            },
+            {
+              "id": "SUL-ET-04",
+              "text": "Promoções e demissões seguem critérios claros ou apenas produtividade pontual?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Critérios claros", "score": 100 },
+                { "label": "Um pouco dos dois", "score": 50 },
+                { "label": "Totalmente reativo", "score": 0 }
+              ],
+              "redFlagIf": ["Totalmente reativo"]
+            },
+            {
+              "id": "SUL-ET-05",
+              "text": "Hoje, o time:",
+              "type": "single_choice",
+              "options": [
+                { "label": "Resolve problemas sem escalar tudo", "score": 100 },
+                { "label": "Resolve algumas coisas", "score": 50 },
+                { "label": "Depende sempre dos sócios", "score": 0 }
+              ],
+              "redFlagIf": ["Depende sempre dos sócios"]
+            }
+          ]
+        },
+        {
+          "id": "ia_automacao",
+          "name": "IA & Automação",
+          "weight": 20,
+          "questions": [
+            {
+              "id": "SUL-IA-01",
+              "text": "Qual é hoje o nível de conhecimento do negócio sobre IA?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Avançado", "score": 100 },
+                { "label": "Intermediário", "score": 50 },
+                { "label": "Básico ou nenhum", "score": 0 }
+              ],
+              "redFlagIf": ["Básico ou nenhum"]
+            },
+            {
+              "id": "SUL-IA-02",
+              "text": "A empresa já usa IA em quais áreas?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Conteúdo, atendimento, vendas e processos", "score": 100 },
+                { "label": "Uso pontual em algumas áreas", "score": 50 },
+                { "label": "Não usa", "score": 0 }
+              ],
+              "redFlagIf": ["Não usa"]
+            },
+            {
+              "id": "SUL-IA-03",
+              "text": "Existe clareza de onde automação pode acelerar o negócio?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim", "score": 100 },
+                { "label": "Parcialmente", "score": 50 },
+                { "label": "Não", "score": 0 }
+              ],
+              "redFlagIf": ["Não"]
+            },
+            {
+              "id": "SUL-IA-04",
+              "text": "Existem automações ativas hoje?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim, bem integradas", "score": 100 },
+                { "label": "Poucas", "score": 50 },
+                { "label": "Nenhuma", "score": 0 }
+              ],
+              "redFlagIf": ["Nenhuma"]
+            },
+            {
+              "id": "SUL-IA-05",
+              "text": "IA hoje no negócio:",
+              "type": "single_choice",
+              "options": [
+                { "label": "Economiza tempo e dinheiro", "score": 100 },
+                { "label": "Ainda é subutilizada", "score": 50 },
+                { "label": "Não gera impacto real", "score": 0 }
+              ],
+              "redFlagIf": ["Não gera impacto real"]
+            }
+          ]
+        },
+        {
+          "id": "gargalos_dependencias",
+          "name": "Gargalos & Dependências",
+          "weight": 20,
+          "questions": [
+            {
+              "id": "SUL-GD-01",
+              "text": "Se uma pessoa-chave sair hoje, o negócio:",
+              "type": "single_choice",
+              "options": [
+                { "label": "Continua funcionando", "score": 100 },
+                { "label": "Sofre, mas se ajusta", "score": 50 },
+                { "label": "Entra em crise", "score": 0 }
+              ],
+              "redFlagIf": ["Entra em crise"]
+            },
+            {
+              "id": "SUL-GD-02",
+              "text": "Existem processos que só uma pessoa sabe fazer?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Não", "score": 100 },
+                { "label": "Alguns", "score": 50 },
+                { "label": "Muitos", "score": 0 }
+              ],
+              "redFlagIf": ["Muitos"]
+            },
+            {
+              "id": "SUL-GD-03",
+              "text": "O faturamento depende fortemente de:",
+              "type": "single_choice",
+              "options": [
+                { "label": "Está bem distribuído", "score": 100 },
+                { "label": "Um canal, pessoa ou produto", "score": 50 },
+                { "label": "Totalmente concentrado", "score": 0 }
+              ],
+              "redFlagIf": ["Totalmente concentrado"]
+            },
+            {
+              "id": "SUL-GD-04",
+              "text": "Você consegue listar claramente os 3 maiores gargalos do negócio hoje?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim", "score": 100 },
+                { "label": "Mais ou menos", "score": 50 },
+                { "label": "Não", "score": 0 }
+              ],
+              "redFlagIf": ["Não"]
+            },
+            {
+              "id": "SUL-GD-05",
+              "text": "Hoje, o maior risco do negócio é:",
+              "type": "single_choice",
+              "options": [
+                { "label": "Crescer sem estrutura", "score": 0 },
+                { "label": "Estagnar", "score": 50 },
+                { "label": "Depender de pessoas-chave ou falta de clareza", "score": 100 }
+              ],
+              "redFlagIf": ["Crescer sem estrutura"]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
+

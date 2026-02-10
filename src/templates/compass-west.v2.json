@@ -1,0 +1,240 @@
+{
+  "diagnostic": {
+    "meta": {
+      "name": "Carta de Navegação — OESTE (Sistema de Vendas)",
+      "method": "COMPASS",
+      "version": "WEST-2",
+      "description": "OESTE define como o negócio transforma valor em receita previsível — sem depender de esforço heroico.",
+      "outputs": ["dashboard", "pdf"]
+    },
+    "scoring": {
+      "mode": "explicit_points",
+      "maxScore": 100,
+      "levels": [
+        {
+          "min": 0,
+          "max": 30,
+          "label": "Crítico",
+          "description": "Vendas acontecem no improviso. Forte dependência do dono. Faturamento instável e esforço alto."
+        },
+        {
+          "min": 31,
+          "max": 55,
+          "label": "Instável",
+          "description": "Existe venda, mas sem padrão claro. Resultados oscilam e decisões são reativas."
+        },
+        {
+          "min": 56,
+          "max": 75,
+          "label": "Estruturado",
+          "description": "Sistema de vendas funcional, com processos definidos, mas ainda com gargalos de escala."
+        },
+        {
+          "min": 76,
+          "max": 90,
+          "label": "Previsível",
+          "description": "Vendas organizadas, leitura de dados e campanhas planejadas. Caixa sob controle."
+        },
+        {
+          "min": 91,
+          "max": 100,
+          "label": "Escalável",
+          "description": "Sistema de vendas maduro, previsível e replicável. Crescimento sem colapsar a operação."
+        }
+      ]
+    },
+    "cardinal": {
+      "name": "OESTE",
+      "weight": 100,
+      "goal": "Avaliar se o negócio possui um sistema de vendas estruturado, replicável e previsível, integrando oferta, processo, conversão e canais online e físicos.",
+      "laterals": [
+        {
+          "id": "oferta",
+          "name": "Clareza da Oferta",
+          "weight": 30,
+          "questions": [
+            {
+              "id": "oferta_1",
+              "text": "Minhas ofertas são claras para quem chega no negócio?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim, com facilidade", "score": 10 },
+                { "label": "Mais ou menos", "score": 5 },
+                { "label": "Não", "score": 0 }
+              ]
+            },
+            {
+              "id": "oferta_2",
+              "text": "Eu tenho produtos ou serviços campeões de venda claramente identificados?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim", "score": 8 },
+                { "label": "Tenho uma noção", "score": 4 },
+                { "label": "Não", "score": 0 }
+              ]
+            },
+            {
+              "id": "oferta_3",
+              "text": "As pessoas valorizam meu produto ou serviço?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim, defendem o preço", "score": 6 },
+                { "label": "Às vezes negociam", "score": 3 },
+                { "label": "Sempre pedem desconto", "score": 0 }
+              ]
+            },
+            {
+              "id": "oferta_4",
+              "text": "Minhas ofertas reforçam meu posicionamento?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim", "score": 6 },
+                { "label": "Parcialmente", "score": 3 },
+                { "label": "Não", "score": 0 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "processo_vendas",
+          "name": "Processo de Vendas",
+          "weight": 30,
+          "questions": [
+            {
+              "id": "vendas_1",
+              "text": "Quando chega uma mensagem no WhatsApp existe um script ou padrão de atendimento?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim", "score": 8 },
+                { "label": "Parcialmente", "score": 4 },
+                { "label": "Não", "score": 0 }
+              ]
+            },
+            {
+              "id": "vendas_2",
+              "text": "O atendimento no WhatsApp é automatizado em alguma etapa?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim", "score": 6 },
+                { "label": "Parcialmente", "score": 3 },
+                { "label": "Não", "score": 0 }
+              ]
+            },
+            {
+              "id": "vendas_3",
+              "text": "A equipe de vendas recebe treinamento ao ser contratada?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim", "score": 6 },
+                { "label": "Às vezes", "score": 3 },
+                { "label": "Não", "score": 0 }
+              ]
+            },
+            {
+              "id": "vendas_4",
+              "text": "O processo comercial é ativo (follow-up, retomadas, reapresentação)?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim", "score": 5 },
+                { "label": "Às vezes", "score": 3 },
+                { "label": "Não", "score": 0 }
+              ]
+            },
+            {
+              "id": "vendas_5",
+              "text": "Existe um CRM para organizar e trabalhar clientes?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim", "score": 5 },
+                { "label": "Parcialmente", "score": 2 },
+                { "label": "Não", "score": 0 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "conversao",
+          "name": "Conversão",
+          "weight": 15,
+          "questions": [
+            {
+              "id": "conv_1",
+              "text": "As taxas de conversão por canal são conhecidas?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim", "score": 8 },
+                { "label": "Parcialmente", "score": 4 },
+                { "label": "Não", "score": 0 }
+              ]
+            },
+            {
+              "id": "conv_2",
+              "text": "Eu sei onde o cliente mais trava antes de comprar?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim", "score": 7 },
+                { "label": "Tenho suspeitas", "score": 3 },
+                { "label": "Não", "score": 0 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "previsibilidade",
+          "name": "Previsibilidade & Campanhas",
+          "weight": 15,
+          "questions": [
+            {
+              "id": "prev_1",
+              "text": "As ações de venda do ano já estão planejadas?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim", "score": 8 },
+                { "label": "Parcialmente", "score": 4 },
+                { "label": "Não", "score": 0 }
+              ]
+            },
+            {
+              "id": "prev_2",
+              "text": "Eu sei quais meses são mais fortes e quais são mais fracos?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim", "score": 7 },
+                { "label": "Tenho noção", "score": 3 },
+                { "label": "Não", "score": 0 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "integracao",
+          "name": "Integração Online + Físico",
+          "weight": 10,
+          "questions": [
+            {
+              "id": "int_1",
+              "text": "Loja física, WhatsApp, site e redes trabalham juntos?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim", "score": 5 },
+                { "label": "Parcialmente", "score": 3 },
+                { "label": "Não", "score": 0 }
+              ]
+            },
+            {
+              "id": "int_2",
+              "text": "O cliente tem uma experiência consistente em todos os pontos de contato?",
+              "type": "single_choice",
+              "options": [
+                { "label": "Sim", "score": 5 },
+                { "label": "Às vezes", "score": 3 },
+                { "label": "Não", "score": 0 }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
+
