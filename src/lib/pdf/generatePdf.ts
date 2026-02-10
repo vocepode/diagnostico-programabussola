@@ -5,6 +5,7 @@ type PdfOptions = {
   cookieHeader?: string | null;
   format?: "A4";
   margin?: { top: string; right: string; bottom: string; left: string };
+  viewport?: { width: number; height: number };
 };
 
 export async function generatePdfFromUrl({
@@ -12,6 +13,7 @@ export async function generatePdfFromUrl({
   cookieHeader,
   format = "A4",
   margin = { top: "12mm", right: "12mm", bottom: "12mm", left: "12mm" },
+  viewport = { width: 1280, height: 720 },
 }: PdfOptions): Promise<Uint8Array> {
   // Prefer Puppeteer + @sparticuz/chromium in serverless (Vercel).
   if (process.env.VERCEL) {
@@ -26,14 +28,18 @@ export async function generatePdfFromUrl({
 
     try {
       const page = await browser.newPage();
+      await page.setViewport(viewport);
       if (cookieHeader) {
         await page.setExtraHTTPHeaders({ cookie: cookieHeader });
       }
       await page.goto(url, { waitUntil: "networkidle0" });
+      // Mantém layout igual ao da visualização (screen), evita CSS de impressão diferente.
+      await page.emulateMediaType("screen");
       const pdf = await page.pdf({
         format,
         printBackground: true,
         margin,
+        preferCSSPageSize: true,
       });
       return pdf;
     } finally {
@@ -45,15 +51,17 @@ export async function generatePdfFromUrl({
   const { chromium } = await import("playwright");
   const browser = await chromium.launch();
   try {
-    const page = await browser.newPage();
+    const page = await browser.newPage({ viewport });
     if (cookieHeader) {
       await page.setExtraHTTPHeaders({ cookie: cookieHeader });
     }
     await page.goto(url, { waitUntil: "networkidle" });
+    await page.emulateMedia({ media: "screen" });
     const pdf = await page.pdf({
       format,
       printBackground: true,
       margin,
+      preferCSSPageSize: true,
     });
     return pdf;
   } finally {

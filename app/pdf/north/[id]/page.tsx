@@ -44,7 +44,7 @@ export default async function PdfNorthPage({
             <p className="text-sm text-neutral-600 mt-1">
               Diagnóstico executivo •{" "}
               {diagnosis
-                ? `Empresa: ${diagnosis.company_name} • Mentor: ${diagnosis.mentor_name} • ${diagnosis.program_cycle}`
+                ? `Empresa: ${diagnosis.company_name} • Mentor: ${diagnosis.mentor_name} • Ciclo: ${diagnosis.program_cycle}`
                 : `ID ${diagnosisId}`}
             </p>
           </div>

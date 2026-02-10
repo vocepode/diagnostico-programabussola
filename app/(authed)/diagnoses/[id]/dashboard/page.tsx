@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth";
+import { getDiagnosisById } from "@/lib/db/diagnoses";
 import { loadCompassNorthTemplate } from "@/lib/diagnostic/template";
 import { getAnswersByDiagnosisId } from "@/lib/db/answers";
 import { computeScores } from "@/lib/scoring/engine";
@@ -46,6 +47,7 @@ export default async function NorthDashboardPage({
   await requireUser();
   const { id: diagnosisId } = await params;
 
+  const diagnosis = await getDiagnosisById(diagnosisId);
   const template = await loadCompassNorthTemplate();
   const answers = await getAnswersByDiagnosisId(diagnosisId);
   const scores = computeScores({ template, answers });
@@ -63,6 +65,11 @@ export default async function NorthDashboardPage({
           <p className="text-sm text-neutral-600">
             Score geral, colaterais, red flags e próximos passos
           </p>
+          {diagnosis ? (
+            <p className="text-sm text-neutral-600 mt-1">
+              {diagnosis.company_name} • {diagnosis.contact_name} • {diagnosis.program_cycle}
+            </p>
+          ) : null}
         </div>
         <div className="flex gap-2">
           <Link href={`/diagnoses/${diagnosisId}/compass`}>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth";
+import { getDiagnosisById } from "@/lib/db/diagnoses";
 import { loadCompassEastTemplate } from "@/lib/diagnostic/template";
 import { getAnswersByDiagnosisId } from "@/lib/db/answers";
 import { computeEastScores } from "@/lib/scoring/east";
@@ -41,6 +42,7 @@ export default async function EastDashboardPage({
   await requireUser();
   const { id: diagnosisId } = await params;
 
+  const diagnosis = await getDiagnosisById(diagnosisId);
   const template = await loadCompassEastTemplate();
   const answers = await getAnswersByDiagnosisId(diagnosisId);
   const scores = computeEastScores({ template, answers });
@@ -52,6 +54,11 @@ export default async function EastDashboardPage({
         <div>
           <h1 className="text-xl font-semibold">Dashboard — LESTE</h1>
           <p className="text-sm text-neutral-600">Presença & Comunicação</p>
+          {diagnosis ? (
+            <p className="text-sm text-neutral-600 mt-1">
+              {diagnosis.company_name} • {diagnosis.contact_name} • {diagnosis.program_cycle}
+            </p>
+          ) : null}
         </div>
         <div className="flex gap-2">
           <Link href={`/diagnoses/${diagnosisId}/compass`}>
