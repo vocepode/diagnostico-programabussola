@@ -48,11 +48,13 @@ export default async function CompassDashboardPage({
 
   const orientation = computeOrientation({ diagnosis, aggregate, answers });
 
+  // Ordem cardinal fixa (Rosa dos Ventos do COMPASS):
+  // NORTE topo (12h), LESTE direita (3h), SUL baixo (6h), OESTE esquerda (9h)
   const radarData = [
     { label: "NORTE", score: aggregate.scores.norte ?? 0 },
     { label: "LESTE", score: aggregate.scores.leste ?? 0 },
-    { label: "OESTE", score: aggregate.scores.oeste ?? 0 },
     { label: "SUL", score: aggregate.scores.sul ?? 0 },
+    { label: "OESTE", score: aggregate.scores.oeste ?? 0 },
   ];
 
   return (
@@ -103,7 +105,13 @@ export default async function CompassDashboardPage({
         <Card className="md:col-span-2">
           <CardHeader className="font-semibold">Rosa dos Ventos (0–100)</CardHeader>
           <CardContent>
-            <NorthRadar data={radarData} compactLabels fixedSize={{ width: 560, height: 320 }} />
+            <NorthRadar
+              data={radarData}
+              compactLabels
+              fixedSize={{ width: 560, height: 320 }}
+              startAngle={90}
+              endAngle={-270}
+            />
             <div className="mt-2 text-xs text-neutral-500">
               Radar com os 4 cardeais. Valores vêm dos snapshots após “Finalizar” cada cardeal.
             </div>

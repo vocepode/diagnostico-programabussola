@@ -28,11 +28,15 @@ export function NorthRadar({
   heightClass = "h-72",
   compactLabels = false,
   fixedSize,
+  startAngle,
+  endAngle,
 }: {
   data: RadarDatum[];
   heightClass?: string;
   compactLabels?: boolean;
   fixedSize?: { width: number; height: number };
+  startAngle?: number;
+  endAngle?: number;
 }) {
   // Evita renderizar o gráfico antes do layout estar pronto (reduz warning do Recharts).
   const [mounted, setMounted] = React.useState(false);
@@ -47,6 +51,8 @@ export function NorthRadar({
       data={data}
       outerRadius="78%"
       margin={{ top: 18, right: 18, bottom: 18, left: 18 }}
+      {...(typeof startAngle === "number" ? { startAngle } : {})}
+      {...(typeof endAngle === "number" ? { endAngle } : {})}
       {...(fixedSize ? { width: fixedSize.width, height: fixedSize.height } : {})}
     >
       <PolarGrid />

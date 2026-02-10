@@ -43,8 +43,8 @@ export default async function PdfCompassPage({
   const radarData = [
     { label: "NORTE", score: aggregate.scores.norte ?? 0 },
     { label: "LESTE", score: aggregate.scores.leste ?? 0 },
-    { label: "OESTE", score: aggregate.scores.oeste ?? 0 },
     { label: "SUL", score: aggregate.scores.sul ?? 0 },
+    { label: "OESTE", score: aggregate.scores.oeste ?? 0 },
   ];
 
   return (
@@ -92,6 +92,8 @@ export default async function PdfCompassPage({
                 heightClass="h-96"
                 compactLabels
                 fixedSize={{ width: 520, height: 340 }}
+                startAngle={90}
+                endAngle={-270}
               />
             </CardContent>
           </Card>
