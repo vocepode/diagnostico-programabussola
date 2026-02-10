@@ -58,11 +58,11 @@ function varsFromDiagnosis(d: DiagnosisRow): OrientationRenderVars {
   };
 }
 
-function weakestCardinalLabel(c: NonNullable<CompassAggregate["criticalCardinal"]>) {
-  if (c === "NORTE") return ORIENTATION_TEMPLATES.o2_weakest_cardinal_norte;
-  if (c === "LESTE") return ORIENTATION_TEMPLATES.o2_weakest_cardinal_leste;
-  if (c === "OESTE") return ORIENTATION_TEMPLATES.o2_weakest_cardinal_oeste;
-  return ORIENTATION_TEMPLATES.o2_weakest_cardinal_sul;
+function labelFromCardinal(c: NonNullable<CompassAggregate["criticalCardinal"]>) {
+  if (c === "NORTE") return "NORTE (Direção)";
+  if (c === "LESTE") return "LESTE (Presença & Comunicação)";
+  if (c === "OESTE") return "OESTE (Sistema de Vendas)";
+  return "SUL (Governo & Sustentação)";
 }
 
 export function computeOrientation({
@@ -122,6 +122,11 @@ export function computeOrientation({
     (hasAnyRedFlags(aggregate.snapshots.sul?.red_flags) ||
       hasAnyRedFlags(aggregate.snapshots.oeste?.red_flags))
   ) {
+    // Contextualiza: se red flags estruturais vierem de OESTE, usa texto de vendas;
+    // se vierem de SUL, usa texto de governo.
+    if (hasAnyRedFlags(aggregate.snapshots.oeste?.red_flags)) {
+      return renderTemplate(ORIENTATION_TEMPLATES.o6_sales_system_fragile, vars);
+    }
     return renderTemplate(ORIENTATION_TEMPLATES.o6_false_control, vars);
   }
 
@@ -143,7 +148,10 @@ export function computeOrientation({
 
   // 2) Cardeal mais fraco (foco tático)
   if (aggregate.criticalCardinal) {
-    return renderTemplate(weakestCardinalLabel(aggregate.criticalCardinal), vars);
+    return renderTemplate(ORIENTATION_TEMPLATES.o2_weakest_cardinal, {
+      ...vars,
+      cardeal: labelFromCardinal(aggregate.criticalCardinal),
+    });
   }
 
   return null;

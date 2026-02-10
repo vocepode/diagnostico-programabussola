@@ -92,3 +92,30 @@ export async function getLatestNorthSnapshot(diagnosisId: string) {
   return getLatestSnapshot({ diagnosisId, cardinal: "NORTE" });
 }
 
+export async function getLatestSnapshotsByDiagnosisIds(diagnosisIds: string[]) {
+  const ids = Array.from(new Set(diagnosisIds)).filter(Boolean);
+  if (ids.length === 0) return new Map<string, Map<string, ScoreSnapshotRow>>();
+
+  const supabase = getSupabaseAdmin();
+  const { data, error } = await supabase
+    .from("score_snapshot")
+    .select("*")
+    .in("diagnosis_id", ids)
+    .order("generated_at", { ascending: false });
+  if (error) throw error;
+
+  const map = new Map<string, Map<string, ScoreSnapshotRow>>();
+  for (const row of (data ?? []) as ScoreSnapshotRow[]) {
+    let byCardinal = map.get(row.diagnosis_id);
+    if (!byCardinal) {
+      byCardinal = new Map<string, ScoreSnapshotRow>();
+      map.set(row.diagnosis_id, byCardinal);
+    }
+    // Como está ordenado desc, o primeiro que aparecer por cardinal é o mais recente.
+    if (!byCardinal.has(row.cardinal)) {
+      byCardinal.set(row.cardinal, row);
+    }
+  }
+  return map;
+}
+

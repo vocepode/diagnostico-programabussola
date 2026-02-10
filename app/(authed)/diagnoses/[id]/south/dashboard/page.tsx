@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { loadCompassSouthTemplate } from "@/lib/diagnostic/template";
 import { getAnswersByDiagnosisId } from "@/lib/db/answers";
@@ -28,6 +29,8 @@ async function finalizeSouth(diagnosisId: string) {
     redFlags,
     recommendations: [],
   });
+
+  redirect("/diagnoses");
 }
 
 export default async function SouthDashboardPage({
@@ -52,7 +55,7 @@ export default async function SouthDashboardPage({
         </div>
         <div className="flex gap-2">
           <Link href={`/diagnoses/${diagnosisId}/compass`}>
-            <Button variant="ghost">Geral</Button>
+            <Button variant="ghost">Diagnóstico final</Button>
           </Link>
           <Link href={`/diagnoses/${diagnosisId}/south`}>
             <Button variant="secondary">Voltar ao wizard</Button>
